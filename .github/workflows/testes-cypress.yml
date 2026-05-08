@@ -4,6 +4,13 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   testes-cypress:
     runs-on: ubuntu-latest
@@ -29,7 +36,33 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cypress-artifacts
+          if-no-files-found: ignore
           path: |
             cypress/relatorios/mochawesome
             cypress/videos
             cypress/screenshots
+
+      - name: Preparar relatório para GitHub Pages
+        if: always()
+        run: |
+          set -e
+          DIR=cypress/relatorios/mochawesome
+          mkdir -p "$DIR"
+          cd "$DIR"
+
+          if [ -f mochawesome.html ]; then
+            cp mochawesome.html index.html
+          elif ls mochawesome_*.html >/dev/null 2>&1; then
+            cp "$(ls -t mochawesome_*.html | head -1)" index.html
+          else
+            echo "::warning::Nenhum HTML do Mochawesome encontrado; deploy ignorado."
+            echo "SKIP_PAGES=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Deploy relatório no GitHub Pages
+        if: ${{ always() && env.SKIP_PAGES != 'true' && github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./cypress/relatorios/mochawesome

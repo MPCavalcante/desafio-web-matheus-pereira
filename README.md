@@ -9,6 +9,7 @@ Cypress
 JavaScript
 Mochawesome (relatório HTML + JSON)
 GitHub Actions
+GitHub Pages
 
 # Cenários automatizados
 
