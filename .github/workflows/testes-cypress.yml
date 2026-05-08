@@ -1,0 +1,35 @@
+name: Testes Cypress
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes-cypress:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar testes
+        run: npm test
+
+      - name: Upload de artefatos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-artifacts
+          path: |
+            cypress/relatorios/mochawesome
+            cypress/videos
+            cypress/screenshots
