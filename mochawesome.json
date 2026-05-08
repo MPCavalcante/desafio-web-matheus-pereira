@@ -1,0 +1,144 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-08T01:05:15.454Z",
+    "end": "2026-05-08T01:05:40.623Z",
+    "duration": 25169,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "178a9dd2-f35c-48b2-a45e-1faca298b12c",
+      "title": "",
+      "fullFile": "cypress/e2e/pesquisa-blog.cy.js",
+      "file": "cypress/e2e/pesquisa-blog.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0e8d3e68-7963-4a63-8122-5a489f5cfdcc",
+          "title": "Pesquisa no Blog do Agi",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve buscar artigos com termo válido",
+              "fullTitle": "Pesquisa no Blog do Agi Deve buscar artigos com termo válido",
+              "timedOut": null,
+              "duration": 12889,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.openSearch();\ncy.searchFor('emprestimo');\ncy.get('article').should('have.length.greaterThan', 0);",
+              "err": {},
+              "uuid": "5bea22f9-a1c7-482c-981c-901d2c4ea9d4",
+              "parentUUID": "0e8d3e68-7963-4a63-8122-5a489f5cfdcc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve buscar artigos com termo inexistente",
+              "fullTitle": "Pesquisa no Blog do Agi Deve buscar artigos com termo inexistente",
+              "timedOut": null,
+              "duration": 4681,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.openSearch();\ncy.searchFor('XxXsemresultadoXxX');\ncy.get('main article .entry-title a').should('not.exist');",
+              "err": {},
+              "uuid": "9640ff6c-7eb5-4b2b-b740-f8aee3d01437",
+              "parentUUID": "0e8d3e68-7963-4a63-8122-5a489f5cfdcc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve abrir artigo retornado pela busca",
+              "fullTitle": "Pesquisa no Blog do Agi Deve abrir artigo retornado pela busca",
+              "timedOut": null,
+              "duration": 7381,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.openSearch();\ncy.searchFor('segurança');\ncy.get('.post-content').first().click();\ncy.url().should('not.include', '?s=');\ncy.get('h1.entry-title').should('be.visible');",
+              "err": {},
+              "uuid": "9210c0fa-b92d-4f86-9f54-159cea15b08c",
+              "parentUUID": "0e8d3e68-7963-4a63-8122-5a489f5cfdcc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5bea22f9-a1c7-482c-981c-901d2c4ea9d4",
+            "9640ff6c-7eb5-4b2b-b740-f8aee3d01437",
+            "9210c0fa-b92d-4f86-9f54-159cea15b08c"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 24951,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/relatorios/mochawesome",
+        "overwrite": false,
+        "html": true,
+        "json": true,
+        "reportPageTitle": "Relatório de Testes"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
